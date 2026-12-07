@@ -179,7 +179,7 @@ try {
     let lhs = Math.atan(s / (s * Math.tan(theta0) + iy));
     let rhs = beta - alpha;
     let shape, b, h;
-        if (lhs > rhs) {shape = "Triangular"; b = 0; h = (iy * Math.sin(beta - alpha) / Math.sin(Math.PI - beta - epsilon)) / 1.0955;} 
+        if (lhs > rhs) {shape = "Triangular"; b = 0; h = ((iy * Math.tan((beta - alpha) * Math.PI / 180) * (Math.cos((90 - beta - epsilon) * Math.PI / 180) + Math.sin((90 - beta - epsilon) * Math.PI / 180))) / Math.tan((alpha + epsilon) * Math.PI / 180)) * Math.cos((90 - beta - epsilon) * Math.PI / 180);} 
         else {shape = "Trapezoidal";    b = iy - (s / Math.tan(beta - alpha)) + s * Math.tan(theta0); h = s;}
     log("shape of block", shape, " ");
     log("b value", b, "m");
